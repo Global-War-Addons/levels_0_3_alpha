@@ -30,7 +30,7 @@ JSGME больше не нужен. Старая JSGME-раскладка (`MODS
 0.3-Alpha-levels\
   addon.ltx                   манифест: [addon] + [location] (save_compat, name, description)
   README.md                   этот файл
-  PACK_NOTES.md               заметки о сборке пака: что проверено, что осталось
+  README_PACK_NOTES.md        заметки о сборке пака: что проверено, что осталось
   gamedata\                   весь мир пака; накладывается, только пока пак активен
     spawns\all.spawn          спавн 0.3-Alpha со встроенным графом (42 уровня)
     levels\<уровень>\         уровни (git-сабмодули)
@@ -58,4 +58,15 @@ JSGME больше не нужен. Старая JSGME-раскладка (`MODS
 | `misc\surge_manager.ltx`, `sr_teleport_sections.ltx` | есть |
 | `text\<язык>\` — название пака, уровни, смарты | есть, rus и eng |
 
-Подробности, риски и что проверить в игре — `PACK_NOTES.md`.
+Подробности, риски и что проверить в игре — `README_PACK_NOTES.md`.
+
+## Публикация коммитов
+
+Пак — это несколько репозиториев: уровни и `textures` (`gamedata\levels\*`, `gamedata\textures`, GitLab
+`great-war/level_packs/0.3-alpha_levels`), `gamedata` (GitLab) и корень пака (`addon.ltx`, `catalog\`, `.github\`,
+GitHub `Global-War-Addons/levels_0_3_alpha`). Отправка коммитов по всем сразу (Windows: Git Bash):
+
+```bash
+bash .github/push.sh           # сабмодули -> gamedata -> корень (корень уходит без сабмодулей)
+bash .github/push.sh --check   # только проверить, что уже отправлено и что осталось
+```
